@@ -40,7 +40,11 @@ function Pager({
         {pagerItems.first && (
           <li className={clsx(styles.item)} data-always-show={true}>
             <Link
-              className={clsx(styles.link, styles['link--first'])}
+              className={clsx(
+                styles.link,
+                styles['link-base'],
+                styles['link--first'],
+              )}
               href={createPageURL(pagerItems.first)}
             >
               <Icon name="angle-double-left" isHidden={true} />
@@ -51,7 +55,11 @@ function Pager({
         {pagerItems.previous && (
           <li className={clsx(styles.item)} data-always-show={true}>
             <Link
-              className={clsx(styles.link, styles['link--previous'])}
+              className={clsx(
+                styles.link,
+                styles['link-base'],
+                styles['link--previous'],
+              )}
               href={createPageURL(pagerItems.previous)}
             >
               <Icon name="angle-left" isHidden={true} />
@@ -66,7 +74,11 @@ function Pager({
           if (position === 'middle') {
             return (
               <li
-                className={clsx(styles.item, styles.ellipsis)}
+                className={clsx(
+                  styles.item,
+                  styles.ellipsis,
+                  styles['link-base'],
+                )}
                 key={`${page}-${index}`}
                 aria-label="ellipsis indicating non-visible pages"
               >
@@ -77,9 +89,13 @@ function Pager({
 
           return (
             <li
-              className={clsx(styles.item, {
-                [styles['item--current']]: currentPage === page,
-              })}
+              className={clsx(
+                styles.item,
+                currentPage === page && [
+                  styles['item--current'],
+                  styles['link-base'],
+                ],
+              )}
               key={page}
               data-always-show={currentPage === page ? true : undefined}
             >
@@ -90,7 +106,7 @@ function Pager({
                 </>
               ) : (
                 <Link
-                  className={styles.link}
+                  className={clsx(styles.link, styles['link-base'])}
                   href={createPageURL(page)}
                   aria-label={`Page ${page}`}
                 >
@@ -103,7 +119,11 @@ function Pager({
         {pagerItems.next && (
           <li className={clsx(styles.item)} data-always-show={true}>
             <Link
-              className={clsx(styles.link, styles['link--next'])}
+              className={clsx(
+                styles.link,
+                styles['link-base'],
+                styles['link--next'],
+              )}
               href={createPageURL(pagerItems.next)}
             >
               Next
@@ -114,7 +134,11 @@ function Pager({
         {pagerItems.last && (
           <li className={clsx(styles.item)} data-always-show={true}>
             <Link
-              className={clsx(styles.link, styles['link--last'])}
+              className={clsx(
+                styles.link,
+                styles['link-base'],
+                styles['link--last'],
+              )}
               href={createPageURL(pagerItems.last)}
             >
               Last

@@ -38,7 +38,7 @@ function ReadMoreLink({
         </svg>
       </span>
       {!hideDescription && title && (
-        <span className={styles.description}>
+        <span className="u-visually-hidden">
           {descriptionPrefix} {title}
         </span>
       )}

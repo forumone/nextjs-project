@@ -4,7 +4,6 @@
   }
 
   .text {
-    composes: global(h1);
     margin-block-end: var(--spacing-2);
   }
 }

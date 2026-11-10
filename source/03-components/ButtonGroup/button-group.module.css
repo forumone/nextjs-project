@@ -24,7 +24,6 @@ $border-radius: 3px;
   }
 
   .link {
-    composes: button from '../Button/button.module.css';
     margin: 0;
     width: 100%;
 
@@ -32,22 +31,6 @@ $border-radius: 3px;
       background-color: var(--button-background-active);
       color: var(--button-text-active);
     }
-  }
-
-  .link--secondary {
-    composes: button--secondary from '../Button/button.module.css';
-  }
-
-  .link--danger {
-    composes: button--danger from '../Button/button.module.css';
-  }
-
-  .link--large {
-    composes: button--large from '../Button/button.module.css';
-  }
-
-  .link--small {
-    composes: button--small from '../Button/button.module.css';
   }
 
   .item {

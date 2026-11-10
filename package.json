@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "predev": "npm run build-icons",
-    "dev": "concurrently \"npm run watch\" \"next dev --webpack\"",
+    "dev": "concurrently \"npm run watch\" \"next dev\"",
     "prebuild": "npm run build-icons",
-    "build": "next build --webpack",
+    "build": "next build",
     "start": "next start",
     "export": "npm run build && next export",
     "typegen": "next typegen",
