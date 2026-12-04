@@ -26,7 +26,7 @@ git init
 git remote add origin git@github.com:forumone/[project-name].git
 ```
 4. Update configuration in the `./.ddev/config.yaml`. Update `name: nextjs-project` to the correct project name.
-5. Update configuration in `./.storybook/main.js`. Update `[allowedHosts: ['nextjs-project.ddev.site', 'localhost']]` to the correct project name.
+5. Update configuration in `./.storybook/main.ts`. Update `[allowedHosts: ['nextjs-project.ddev.site', 'localhost']]` to the correct project name.
 
 If you are setting up a headless Drupal project, 
 continue with the setup steps in /starterkits/drupal/README.md.
@@ -42,11 +42,11 @@ Please remove:
 * In the `./package.json`, remove
   ```
     ...
-    "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static"
     ...
   ``` 
-* Uninstall the storybook related packages as well in `package.json`
+* Uninstall the storybook related packages (`storybook`, `@storybook/*`, `vite`) as well in `package.json`
 * Run `npm i --package-lock-only`
 
 #### Do you need github action linting?

@@ -52,7 +52,9 @@ After following the "Initial Setup" instructions, you can start the local develo
 ```bash
 ddev start
 ```
-Open [https://YOUR-PROJECT.ddev.site/](https://YOUR-PROJECT.ddev.site/) with your browser to see the app. If using storybook, use port `6006` by default to view it: [https://YOUR-PROJECT.ddev.site:6006](https://YOUR-PROJECT.ddev.site:6006).
+Open [https://YOUR-PROJECT.ddev.site/](https://YOUR-PROJECT.ddev.site/) with your browser to see the app. If using storybook, use port `6006` by default to view it: [https://YOUR-PROJECT.ddev.site:6006](https://YOUR-PROJECT.ddev.site:6006). Use the HTTPS URL: Vite HMR may not connect through the HTTP port (`6007`).
+
+Storybook runs on Vite (`@storybook/nextjs-vite`); custom bundler config goes in `viteFinal` in `.storybook/main.ts`, which also holds a `mixins` alias that mirrors `importPaths` in `postcss.config.js`.
 
 To stop `ddev` for the project:
 ```bash

@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/nextjs';
+import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import SampleContent from '~utility/storybook/SampleContent';
 import HeaderLayout from './Header';
 import headerArgs from './headerArgs';

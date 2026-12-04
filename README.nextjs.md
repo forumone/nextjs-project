@@ -50,6 +50,8 @@ To run [Storybook](https://storybook.js.org), open a new tab in your terminal, a
 npm run storybook
 ```
 
+Storybook runs on Vite (`@storybook/nextjs-vite`). Put custom bundler config in `viteFinal` in `.storybook/main.ts`. That file also defines a `resolve.alias` for `mixins` and `mixins/*`: Vite inlines CSS `@import`s before `postcss.config.js` runs, so it needs the same lookup that `importPaths` in `postcss.config.js` gives `@forumone/postcss-advanced-variables`. Keep the two in sync.
+
 ## Icons
 After adding a new SVG to `source/01-global/icon/svgs`, the icon manifest and SVG sprite should update automatically.  The assets will also be generated as part of the prebuild/predev hooks.  
 However, if an SVG file is edited in place *without changing the name*, you will likely need to manually trigger an icon build with the `force` flag:

@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/nextjs';
+import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import Breadcrumb from '~components/Breadcrumb/Breadcrumb';
 import { Breadcrumb as BreadcrumbStory } from '~components/Breadcrumb/Breadcrumb.stories';
 import Wysiwyg from '~components/Wysiwyg/Wysiwyg';
