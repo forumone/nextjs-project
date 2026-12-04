@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/nextjs';
+import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Button } from '~components/Button/Button';
 import Constrain from '~layouts/Constrain/Constrain';
 import ModalComponent from './Modal';

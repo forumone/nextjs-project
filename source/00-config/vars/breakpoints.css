@@ -1,6 +1,7 @@
 /**
-* Note: if you make changes here, you will need to delete the .next cache
-* and restart the next dev server for those changes to take effect.
+* Note: changes here are picked up by the next dev server automatically
+* (Turbopack). If they ever seem stale, delete the .next cache and restart
+* the dev server.
 * Example usage:
 * min-width query:
 * `@media (--desktop) {}`

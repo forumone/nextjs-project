@@ -49,6 +49,7 @@
   "include": [
     "next-env.d.ts",
     "**/*.ts",
+    ".storybook/**/*.ts",
     "**/*.tsx",
     "**/*.module.css",
     ".next/types/**/*.ts",

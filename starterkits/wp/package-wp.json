@@ -33,7 +33,6 @@
   "devDependencies": {
     "@graphql-codegen/cli": "^5.0.5",
     "@graphql-codegen/client-preset": "^4.8.0",
-    "banner-webpack-plugin": "^0.2.3",
     "cssnano": "^7.0.6",
     "cssnano-preset-lite": "^4.0.3",
     "dotenv": "^16.4.7",
@@ -41,6 +40,7 @@
     "glob": "^11.0.1",
     "next-secure-headers": "^2.2.0",
     "postcss-cli": "^11.0.1",
+    "postcss-import": "^17.0.1",
     "ts-node": "^10.9.2"
   },
   "overrides": {

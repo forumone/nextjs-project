@@ -56,3 +56,6 @@ debug-storybook.log
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Local files for robots
+working-assets/

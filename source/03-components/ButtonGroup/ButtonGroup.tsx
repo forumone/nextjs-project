@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { GessoComponent } from 'gesso';
 import Link from 'next/link';
 import { ElementType, JSX } from 'react';
+import buttonStyles from '../Button/button.module.css';
 import styles from './button-group.module.css';
 
 interface Button {
@@ -47,9 +48,12 @@ function ButtonGroup({
               href={button.url || '#0'}
               className={clsx(
                 styles.link,
+                buttonStyles.button,
                 button.isActive && styles['is-active'],
-                variant && variant !== 'primary' && styles[`link--${variant}`],
-                styleSize !== 'medium' && styles[`link--${styleSize}`],
+                variant &&
+                  variant !== 'primary' &&
+                  buttonStyles[`button--${variant}`],
+                styleSize !== 'medium' && buttonStyles[`button--${styleSize}`],
               )}
             >
               {button.text}

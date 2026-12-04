@@ -9,7 +9,7 @@ This is a starter app for [Next.js](https://nextjs.org/) (bootstrapped with [`cr
 * [Prettier](https://prettier.io/)
 
 Note that Next v15 comes with the following installed already:
-* [Webpack v5](https://webpack.js.org/concepts/)
+* [Turbopack](https://nextjs.org/docs/app/api-reference/turbopack)
 * [CSS Modules](https://github.com/css-modules/css-modules)
 
 ## App Router
@@ -52,7 +52,9 @@ After following the "Initial Setup" instructions, you can start the local develo
 ```bash
 ddev start
 ```
-Open [https://YOUR-PROJECT.ddev.site/](https://YOUR-PROJECT.ddev.site/) with your browser to see the app. If using storybook, use port `6006` by default to view it: [https://YOUR-PROJECT.ddev.site:6006](https://YOUR-PROJECT.ddev.site:6006).
+Open [https://YOUR-PROJECT.ddev.site/](https://YOUR-PROJECT.ddev.site/) with your browser to see the app. If using storybook, use port `6006` by default to view it: [https://YOUR-PROJECT.ddev.site:6006](https://YOUR-PROJECT.ddev.site:6006). Use the HTTPS URL: Vite HMR may not connect through the HTTP port (`6007`).
+
+Storybook runs on Vite (`@storybook/nextjs-vite`); custom bundler config goes in `viteFinal` in `.storybook/main.ts`, which also holds a `mixins` alias that mirrors `importPaths` in `postcss.config.js`.
 
 To stop `ddev` for the project:
 ```bash
@@ -224,6 +226,9 @@ Runs `tsc --noEmit`, which will compile the TypeScript code without emitting fil
 * Code for the app is currently configured to go into the `app` directory (for [Next.js pages](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts)) and `source` for theming, components, providers, helpers, etc.
 * Starting in Next.js v9.4, TypeScript errors do not show up in your browser when running the dev server (i.e. `npm run dev`). However, TS errors will prevent `next build` (i.e. `npm run build`) from running successfully. You can run `npm run lint` and `npm run tsc` to check for issues, which will give you lint and TS errors that will most likely cause your builds to fail. Note also that if you have [`husky`](https://typicode.github.io/husky/#/) installed, these will automatically run when you attempt to commit to a branch.
 * The current favicon implementation will probably not display correctly locally in Chrome (v94), but does display correctly in Firefox and Safari. Note that the favicon _does_ display correctly once deployed. Not sure why.
+
+### Mixins in CSS
+Every CSS file that uses `@include` (or any other mixin or variable from `source/00-config`) needs its own `@import 'mixins';` at the top of the file. Each `@import`ed CSS file is processed on its own, so mixins imported by a parent file are not visible to its children. The stylesheet template does not include the import; add it when you need mixins.
 
 ### Vendor Cascade Layer
 A cascade layer ([https://developer.mozilla.org/en-US/docs/Web/CSS/@layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)) for third-party css is available called vendor.

@@ -23,7 +23,7 @@ function SiteName({
       rel="home"
       className={clsx(styles['site-name'], modifierClasses)}
     >
-      <span className={styles.text}>{siteName}</span>
+      <span className={clsx(styles.text, 'h1')}>{siteName}</span>
     </Link>
   );
 }

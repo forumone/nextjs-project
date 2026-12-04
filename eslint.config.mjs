@@ -35,12 +35,6 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    files: ['.storybook/**/*.js'],
-    rules: {
-      '@typescript-eslint/no-var-requires': 'off',
-    },
-  },
-  {
     files: [
       'lib/drupal/generate-graphql-types.ts',
       'util/drupal/prepMenuItems.ts',

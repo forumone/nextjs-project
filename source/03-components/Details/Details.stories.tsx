@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/nextjs';
+import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { withGlobalWrapper } from '~/.storybook/decorators';
 import DetailsComponent from './Details';
 import detailsArgs from './detailsArgs';

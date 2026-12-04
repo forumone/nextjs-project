@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from '@storybook/nextjs';
+import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { withGlobalWrapper } from '~/.storybook/decorators';
 import PageTitleComponent from './PageTitle';
-import pageTitleArgs from './page-title.yml';
+import pageTitleArgs from './pageTitleArgs';
 
 const meta: Meta<typeof PageTitleComponent> = {
   title: 'Components/Page Title',

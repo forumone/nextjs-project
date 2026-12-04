@@ -9,7 +9,7 @@ This is a starter app for [Next.js](https://nextjs.org/) (bootstrapped with [`cr
 * [Prettier](https://prettier.io/)
 
 Note that Next v14 comes with the following installed already:
-* [Webpack v5](https://webpack.js.org/concepts/)
+* [Turbopack](https://nextjs.org/docs/app/api-reference/turbopack)
 * [CSS Modules](https://github.com/css-modules/css-modules)
 
 
@@ -49,6 +49,8 @@ To run [Storybook](https://storybook.js.org), open a new tab in your terminal, a
 ```bash
 npm run storybook
 ```
+
+Storybook runs on Vite (`@storybook/nextjs-vite`). Put custom bundler config in `viteFinal` in `.storybook/main.ts`. That file also defines a `resolve.alias` for `mixins` and `mixins/*`: Vite inlines CSS `@import`s before `postcss.config.js` runs, so it needs the same lookup that `importPaths` in `postcss.config.js` gives `@forumone/postcss-advanced-variables`. Keep the two in sync.
 
 ## Icons
 After adding a new SVG to `source/01-global/icon/svgs`, the icon manifest and SVG sprite should update automatically.  The assets will also be generated as part of the prebuild/predev hooks.  
@@ -135,5 +137,6 @@ Note that bypassing the Husky check is frowned upon.
 
 ## Notes
 
+* Every CSS file that uses `@include` (or any other mixin or variable from `source/00-config`) needs its own `@import 'mixins';` at the top of the file. Each `@import`ed CSS file is processed on its own. The stylesheet template does not include the import; add it when you need mixins.
 * Code for the app is currently configured to go into the `app` directory (for [Next.js pages](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts)) and `source` for theming, components, providers, helpers, etc.
 * The current favicon implementation will probably not display correctly locally in Chrome (v94), but does display correctly in Firefox and Safari. Note that the favicon _does_ display correctly once deployed. Not sure why.

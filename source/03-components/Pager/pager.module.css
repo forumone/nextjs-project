@@ -1,9 +1,12 @@
+@import 'mixins';
+
 @layer components {
   .items {
+    @include list-clean;
+
     --pager-link-color: var(--text-on-light);
 
     clear: both;
-    composes: list-clean from global;
     margin-block: var(--spacing-3);
     margin-inline: 0;
     text-align: center;
@@ -31,7 +34,6 @@
   }
 
   .ellipsis {
-    composes: link-base;
     display: none;
     padding-inline: 0;
   }
@@ -39,11 +41,9 @@
   .item--current {
     background-color: var(--ui-accent);
     color: var(--text-on-dark);
-    composes: link-base;
   }
 
   .link {
-    composes: link-base;
     display: inline-block;
     text-decoration: none;
 

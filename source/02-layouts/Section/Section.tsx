@@ -21,7 +21,7 @@ function Section({
   return (
     <section className={clsx(styles.section, modifierClasses)}>
       <Constrain isHidden={!hasConstrain} modifierClasses={constrainClasses}>
-        {title && <TitleElement className={styles.title}>{title}</TitleElement>}
+        {title && <TitleElement className="h2">{title}</TitleElement>}
         <div className={styles.content}>{children}</div>
       </Constrain>
     </section>

@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/nextjs';
+import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import Card, { CardProps } from '~components/Card/Card';
 import { Default as CardStory } from '~components/Card/Card.stories';
 import HeroBgImage, {
